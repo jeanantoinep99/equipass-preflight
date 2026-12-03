@@ -73,13 +73,17 @@ The `contracts/` folder is a stand-in for the data-contracts tool (tool 2). When
 - Languages: English only. Strings are in `src/main.ts` and `src/lib/report.ts`; DE / FR / ES to follow once decided.
 - Readiness weights (`contracts/_default.yaml` → `readiness`) are a first guess.
 
-## Deploy on Vercel
+## Deploy on Cloudflare Pages
 
-1. vercel.com → **Add New… → Project** → import this GitHub repository.
-2. Framework preset: **Vite** (picked up from `vercel.json`). Build `npm run build`, output `dist`.
-3. Deploy. Every push to `main` redeploys; pull requests get preview URLs.
+1. dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git**, pick this repository
+   (authorise the Cloudflare GitHub app for it).
+2. Framework preset **None** (or Vite) · build command `npm run build` · output directory `dist`.
+   Under environment variables add `NODE_VERSION` = `22`.
+3. **Save and deploy.** Every push to `main` redeploys; other branches and pull requests get preview URLs.
+4. Later: **Custom domains** → add e.g. `preflight.equipass.org`.
 
-GitHub Pages also works (static file) but needs a public repository or a paid plan for a private one.
+Security headers come from `public/_headers` (copied into `dist/`). `vercel.json` holds the same headers if the
+app is ever moved to Vercel. On any other static host, upload `dist/index.html`: the no-network policy is inside it.
 
 ## Layout
 
