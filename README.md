@@ -73,14 +73,19 @@ The `contracts/` folder is a stand-in for the data-contracts tool (tool 2). When
 - Languages: English only. Strings are in `src/main.ts` and `src/lib/report.ts`; DE / FR / ES to follow once decided.
 - Readiness weights (`contracts/_default.yaml` → `readiness`) are a first guess.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-1. dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git**, pick this repository
-   (authorise the Cloudflare GitHub app for it).
-2. Framework preset **None** (or Vite) · build command `npm run build` · output directory `dist`.
-   Under environment variables add `NODE_VERSION` = `22`.
-3. **Save and deploy.** Every push to `main` redeploys; other branches and pull requests get preview URLs.
-4. Later: **Custom domains** → add e.g. `preflight.equipass.org`.
+The project is a Cloudflare **Worker with static assets** (`wrangler.jsonc` serves `dist/`).
+
+1. dash.cloudflare.com → **Workers & Pages → Create → Import a repository**, pick this repository
+   (authorise the Cloudflare GitHub app for this repository only).
+2. Settings:
+   - Root directory: *(empty, the repository root)*
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+   - Build variable: `NODE_VERSION` = `22`
+3. Deploy. Every push to `main` redeploys.
+4. Later: **Settings → Domains & Routes** → add e.g. `preflight.equipass.org`.
 
 Security headers come from `public/_headers` (copied into `dist/`). `vercel.json` holds the same headers if the
 app is ever moved to Vercel. On any other static host, upload `dist/index.html`: the no-network policy is inside it.
