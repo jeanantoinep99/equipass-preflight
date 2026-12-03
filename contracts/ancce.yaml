@@ -1,0 +1,17 @@
+# ANCCE (PRE stud book): their "Código ejemplar" IS the UELN.
+extends: _default
+contract: ancce
+display_name: ANCCE
+version: 0.1.0
+fields:
+  ueln:
+    synonyms: [codigo ejemplar, código ejemplar, ueln]
+  source_id:
+    synonyms: []
+  horse_name:
+    synonyms: [ejemplar, nombre, nombre ejemplar]
+  chip_id:
+    synonyms: [microchip, chip, transponder, numero microchip]
+# Partner-specific sex codes, on top of ref/sex_mapping.csv. "H" is ambiguous across languages.
+sex_overrides:
+  h: female   # hembra

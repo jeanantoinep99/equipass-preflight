@@ -1,0 +1,11 @@
+# Swiss Equestrian (SVPS / FSSE): DRAFT, to confirm on the 50–100 row pilot sample.
+extends: _default
+contract: swiss_equestrian
+display_name: Swiss Equestrian
+version: 0.1.0
+fields:
+  source_id:
+    synonyms: [pferde nr, pferdenummer, svps nr, fsse no, numero cheval, passnummer]
+  birth_date:
+    # Swiss exports often use dotted dates (22.03.2015).
+    date_formats: [iso, dmy_slash, dmy_dot]

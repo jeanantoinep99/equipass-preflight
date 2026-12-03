@@ -1,0 +1,14 @@
+issue_code,severity,issue_title,field_name,expected,how_to_fix
+chip_corrupted,blocking,Microchip damaged in the export,Chip ID,"15 digits (ISO) or 10 characters, exported as text","Export the Chip ID column as text, not as a number. Large numbers are rounded (e.g. 1.00100007240101e+22) and the original digits are lost."
+chip_invalid,important,Microchip has an unexpected format,Chip ID,15 digits (ISO) or 10 characters,Check the chip number in your register and correct it.
+chip_missing,important,Microchip missing,Chip ID,15 digits (ISO) or 10 characters,Add the microchip number if the horse is chipped.
+ueln_missing,important,UELN missing,UELN,15 characters: 3 digits + 3 + 9,Add the UELN. Without it the horse can only be matched by name and birth year.
+ueln_invalid,blocking,UELN has an invalid format,UELN,15 characters: 3 digits + 3 + 9,Correct the UELN. It may have been changed by Excel (e.g. 7.24015E+14).
+birth_date_placeholder,info,Birth date is 1 January (year only?),Date of birth,The real birth date,Send the full birth date if it is known.
+sire_missing,info,Sire not identified,Sire UELN,UELN of the sire,Add the sire's UELN if known.
+dam_missing,info,Dam not identified,Dam UELN,UELN of the dam,Add the dam's UELN if known.
+breeder_missing,info,Breeder missing,BREEDER,Breeder name,Add the breeder if known.
+sex_missing,blocking,Sex not included in the export,(column missing),"Sex for every horse: male, female or gelding",Add a sex column to the export. Equipass cannot register a horse without it.
+duplicate_rows,important,Duplicate rows in the export,(whole row),Each result once,Remove duplicate rows from the export query.
+name_differs,important,Name differs between files,Ejemplar,The same name in every file,Check which spelling is correct.
+api_rejected,blocking,Refused by Equipass,(see details),Data accepted by the Equipass API,See the details column for the exact reason.

@@ -1,0 +1,11 @@
+issue_code,severity,issue_title,field_name,expected,how_to_fix
+required_column_missing,blocking,Required column not found,(column missing),A column for every required field,"Add the column to the export, or map it by hand in the validator if it has another name."
+value_missing,important,Required value empty,(see field),A value in every row,Fill in the value for these rows.
+birth_date_missing,important,Birth date missing,Date of birth,A full birth date,Add the birth date.
+birth_date_invalid,blocking,Birth date not recognised,Date of birth,"YYYY-MM-DD or DD/MM/YYYY","Export dates as YYYY-MM-DD (or DD/MM/YYYY). Check that day and month are not swapped."
+birth_date_future,blocking,Birth date in the future,Date of birth,A date in the past,Correct the birth date.
+sex_value_missing,blocking,Sex empty,Sex,"male, female or gelding",Fill in the sex for these horses.
+sex_unmapped,blocking,Sex value not recognised,Sex,"male, female or gelding (or a known local code)","Use one of the known codes (e.g. M/F/G, Hengst/Stute/Wallach, Macho/Hembra/Castrado), or tell Equipass what your code means."
+parent_ueln_invalid,important,Sire or dam UELN has an invalid format,Sire / dam UELN,15 characters: 3 digits + 3 + 9,Correct the parent's UELN. It may have been changed by Excel.
+ueln_duplicate,important,Same UELN on several rows,UELN,Each UELN once per file,"Check whether these rows are the same horse; send it once, or correct the UELN."
+chip_duplicate,important,Same microchip on several rows,Chip ID,Each microchip once per file,"Check whether these rows are the same horse; send it once, or correct the chip."

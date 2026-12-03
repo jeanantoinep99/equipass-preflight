@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.vercel/
+# real partner files must never be committed: only fictional fixtures under tests/fixtures
+*.xlsx
+!tests/fixtures/*.xlsx
+data/

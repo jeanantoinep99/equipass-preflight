@@ -1,0 +1,89 @@
+# Data contract: what Equipass expects in a partner's horse export.
+# DRAFT for the pre-flight validator. When the data-contracts tool (tool 2) lands,
+# these files move there and `npm run rules` compiles them from that location instead.
+#
+# Every partner file inherits these fields; a partner file only lists what differs.
+#
+#   synonyms   header names that map to the field automatically (case, accents and
+#              punctuation are ignored when comparing)
+#   required   true -> a missing column is a dataset-level issue, an empty cell a row issue
+#   checks     which rule runs on the field (see src/lib/checks.ts)
+#   personal   true -> the value is never shown in the copyable report
+
+contract: _default
+display_name: Generic export
+version: 0.1.0
+
+fields:
+  source_id:
+    label: Partner horse ID
+    synonyms: [horse id, horse fei id, fei id, id, codigo ejemplar, código ejemplar, pferde id, pferdenummer, numero cheval, n cheval, horse number, registration number]
+    required: false
+    checks: []
+
+  horse_name:
+    label: Horse name
+    synonyms: [name, horse name, current name, nombre, ejemplar, pferdename, nom, nom du cheval, nome]
+    required: true
+    personal: false
+    checks: [required]
+
+  ueln:
+    label: UELN
+    synonyms: [ueln, ueln number, unique equine life number, numero ueln, n ueln, lebensnummer, ueln nr]
+    required: true
+    checks: [ueln]
+
+  chip_id:
+    label: Microchip
+    synonyms: [chip, chip id, chip number, microchip, transponder, transpondernummer, chipnummer, puce, numero de puce, microchip id, chip nr]
+    required: true
+    checks: [chip]
+
+  birth_date:
+    label: Date of birth
+    synonyms: [date of birth, birth date, dob, fecha nacimiento, fecha de nacimiento, geburtsdatum, date de naissance, geboren, birthdate]
+    required: true
+    checks: [date]
+
+  sex:
+    label: Sex
+    synonyms: [sex, gender, sexo, geschlecht, sexe, sesso]
+    required: true
+    checks: [sex]
+
+  sire_ueln:
+    label: Sire UELN
+    synonyms: [sire ueln, ueln sire, father ueln, vater ueln, ueln padre, padre ueln, ueln pere]
+    required: false
+    checks: [ueln_optional, parent_missing]
+
+  dam_ueln:
+    label: Dam UELN
+    synonyms: [dam ueln, ueln dam, mother ueln, mutter ueln, ueln madre, madre ueln, ueln mere]
+    required: false
+    checks: [ueln_optional, parent_missing]
+
+  breeder:
+    label: Breeder
+    synonyms: [breeder, zuchter, züchter, ganadero, criador, eleveur, éleveur, naisseur]
+    required: false
+    personal: true
+    checks: [breeder_missing]
+
+duplicates:
+  # Same identifier on more than one row of the file.
+  - fields: [ueln]
+    issue_code: ueln_duplicate
+  - fields: [chip_id]
+    issue_code: chip_duplicate
+  # Whole row repeated.
+  - fields: ["*"]
+    issue_code: duplicate_rows
+
+readiness:
+  # Share of a row's value kept when its worst issue has this severity.
+  # Score = average over rows x 100. A dataset-level blocking issue (e.g. no sex column) caps the score.
+  row_weight: { blocking: 0, important: 0.6, info: 0.95 }
+  dataset_blocking_cap: 40
+  ready_threshold: 90

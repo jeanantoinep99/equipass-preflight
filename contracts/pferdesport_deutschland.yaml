@@ -1,0 +1,12 @@
+# Pferdesport Deutschland (FN): DRAFT.
+extends: _default
+contract: pferdesport_deutschland
+display_name: Pferdesport Deutschland
+version: 0.1.0
+fields:
+  source_id:
+    synonyms: [fn nr, fn nummer, pferde nr, kopfnummer]
+  birth_date:
+    date_formats: [iso, dmy_slash, dmy_dot]
+sex_overrides:
+  h: male     # Hengst

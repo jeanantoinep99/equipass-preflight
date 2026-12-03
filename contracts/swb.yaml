@@ -1,0 +1,14 @@
+# SWB (Swedish Warmblood): DRAFT.
+extends: _default
+contract: swb
+display_name: SWB
+version: 0.1.0
+fields:
+  source_id:
+    synonyms: [reg nr, registreringsnummer, swb nr]
+  horse_name:
+    synonyms: [namn]
+  sex:
+    synonyms: [kon, kön]
+  birth_date:
+    synonyms: [fodelsedatum, födelsedatum, fodd, född]
